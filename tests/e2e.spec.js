@@ -42,6 +42,28 @@ test('host decorates, shares, and a guest leaves a card', async ({ page, context
   await expect(guest.locator('.card-message img')).toHaveCount(0);
 });
 
+test('the selected piece can move to the front and undo restores the layers', async ({ page }) => {
+  await page.goto('./');
+  await page.getByRole('button', { name: /Create my table/ }).click();
+  const front = page.getByRole('button', { name: 'Bring to front' });
+  await expect(front).toBeDisabled();
+  await page.getByRole('button', { name: /Build the ultimate feast/ }).click();
+  const pieces = page.locator('#table-canvas .placed-item');
+  const layers = () => pieces.evaluateAll(nodes => nodes.map(el => [el.dataset.uid, Number(el.style.zIndex)]));
+  const initial = await layers();
+  const [firstUid] = initial[0];
+  await pieces.first().click();
+  await front.click();
+  const raised = await layers();
+  expect(raised.map(([uid]) => uid)).toEqual([...initial.slice(1).map(([uid]) => uid), firstUid]);
+  expect(raised.at(-1)[1]).toBeGreaterThan(Math.max(...raised.slice(0, -1).map(([, z]) => z)));
+
+  // Raising the top piece again does not consume an undo step.
+  await front.click();
+  await page.getByTitle('Undo', { exact: true }).click();
+  expect(await layers()).toEqual(initial);
+});
+
 test('locked pieces cannot be added', async ({ page }) => {
   await page.goto('./');
   await page.getByRole('button', { name: /Create my table/ }).click();

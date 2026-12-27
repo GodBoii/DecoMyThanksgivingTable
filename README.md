@@ -6,7 +6,7 @@ Decorate a Thanksgiving table, share the link, and let friends and family leave 
 
 ![DecoThanks on two phones: a shared table full of thank-you cards, and the home page](docs/screenshots/phones.png)
 
-- **Decorate** – drag 40+ hand-drawn dishes and decorations onto your table. Works on phones and desktops.
+- **Decorate** – drag 40+ hand-drawn dishes and decorations onto your table. Select a piece and use **Bring to front** to place it above overlapping decorations. Works on phones and desktops.
 - **Share** – one-tap WhatsApp, Messages and Email, ready-made messages, a QR code and a story image. Guests leave a card with a food sticker.
 - **Private cards** – cards are sealed: only the table's host can read them and see who wrote them.
 - **Unlock** – more pieces unlock as friends leave you cards (3, 5, 10 and 20 cards).
